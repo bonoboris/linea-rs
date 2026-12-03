@@ -29,3 +29,5 @@ rustc-ice-*.txt
 /target
 
 tmp
+.env
+.vscode

@@ -10,11 +10,10 @@ async fn main() {
 }
 
 async fn _main() -> Result<(), Box<dyn Error>> {
-    match dotenvy::dotenv() {
-        Ok(_) => println!("Loaded `.env`"),
-        Err(msg) => println!("Couln't load `.env`: {msg}"),
-    };
-    let config = linea_rs::config::Config::from_env()?;
+    let config = linea_rs::config::Builder::new()
+        .yaml("config")
+        .env("LINEARS")
+        .build()?;
     run(config).await?;
     Ok(())
 }
