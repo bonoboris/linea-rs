@@ -9,6 +9,7 @@ async fn main() -> anyhow::Result<()> {
         .yaml(CONFIG_BASENAME)
         .env(ENV_PREFIX)
         .build()?;
+    init_telemetry(&config)?;
     let app = build_app(&config);
     let listener = tokio::net::TcpListener::bind(config.addr()).await?;
     serve(listener, app).await

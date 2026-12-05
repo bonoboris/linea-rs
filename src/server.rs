@@ -1,11 +1,12 @@
 use tokio::signal;
+use tracing::info;
 
 pub async fn serve(listener: tokio::net::TcpListener, app: axum::Router) -> anyhow::Result<()> {
     // let app = app::router();
     // let addr = config.addr();
     // let listener = tokio::net::TcpListener::bind(&addr).await?;
     let addr = listener.local_addr()?;
-    println!("linea-rs running on http://{}", addr);
+    info!("linea-rs listening on http://{}", addr);
 
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
@@ -35,5 +36,5 @@ async fn shutdown_signal() {
         _ = ctrl_c => {},
         _ = terminate => {},
     }
-    println!("\nShutting down server...")
+    info!("\nShutting down server...")
 }
