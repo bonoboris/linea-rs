@@ -22,11 +22,11 @@ impl Config {
     }
 }
 
-pub struct Builder {
+pub struct ConfigBuilder {
     builder: config::ConfigBuilder<config::builder::DefaultState>,
 }
 
-impl Builder {
+impl ConfigBuilder {
     pub fn new() -> Self {
         return Self {
             builder: config::Config::builder(),
