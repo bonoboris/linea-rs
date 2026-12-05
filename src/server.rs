@@ -6,7 +6,7 @@ pub async fn serve(listener: tokio::net::TcpListener, app: axum::Router) -> anyh
     // let addr = config.addr();
     // let listener = tokio::net::TcpListener::bind(&addr).await?;
     let addr = listener.local_addr()?;
-    info!("linea-rs listening on http://{}", addr);
+    info!("listening on http://{}", addr);
 
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())

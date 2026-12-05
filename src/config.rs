@@ -1,15 +1,41 @@
 use serde::Deserialize;
 
+#[derive(Debug, Copy, Clone, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum LogLevel {
+    Trace,
+    Debug,
+    Info,
+    Warn,
+    Error,
+    Off,
+}
+
+impl From<LogLevel> for tracing::level_filters::LevelFilter {
+    fn from(value: LogLevel) -> Self {
+        match value {
+            LogLevel::Trace => tracing::level_filters::LevelFilter::TRACE,
+            LogLevel::Debug => tracing::level_filters::LevelFilter::DEBUG,
+            LogLevel::Info => tracing::level_filters::LevelFilter::INFO,
+            LogLevel::Warn => tracing::level_filters::LevelFilter::WARN,
+            LogLevel::Error => tracing::level_filters::LevelFilter::ERROR,
+            LogLevel::Off => tracing::level_filters::LevelFilter::OFF,
+        }
+    }
+}
+
 #[derive(Debug, Deserialize, Clone)]
 #[serde(default)]
 pub struct Config {
-    host: String,
-    port: u32,
+    pub(crate) log_level: LogLevel,
+    pub(crate) host: String,
+    pub(crate) port: u32,
 }
 
 impl Default for Config {
     fn default() -> Self {
         Self {
+            log_level: LogLevel::Debug,
             host: "127.0.0.1".to_string(),
             port: 3000,
         }

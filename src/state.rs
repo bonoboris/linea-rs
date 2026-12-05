@@ -4,7 +4,7 @@ use crate::config::Config;
 
 #[derive(Debug, Clone)]
 pub(crate) struct AppState {
-    config: Arc<Config>,
+    pub(crate) config: Arc<Config>,
 }
 
 impl AppState {
