@@ -9,3 +9,25 @@ hooks = [
     { id = "end-of-file-fixer" },
     { id = "check-added-large-files" },
 ]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "rustfmt"
+name = "rustfmt"
+description="Format rust sources"
+language = "system"
+entry = "cargo fmt"
+args = ["--"]
+types = ["rust"]
+
+[[repos.hooks]]
+id= "clippy"
+name= "clippy"
+description= "Lint rust sources"
+language= "system"
+entry= "cargo clippy"
+args= ["--", "-D", "warnings"]
+types= ["rust"]
+pass_filenames= false

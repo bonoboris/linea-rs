@@ -54,9 +54,9 @@ pub struct ConfigBuilder {
 
 impl ConfigBuilder {
     pub fn new() -> Self {
-        return Self {
+        Self {
             builder: config::Config::builder(),
-        };
+        }
     }
 
     /// Given the basename of a file, will attempt to locate a file by setting
@@ -86,5 +86,11 @@ impl ConfigBuilder {
 
     pub fn build<T: serde::de::DeserializeOwned>(self) -> Result<T, config::ConfigError> {
         self.builder.build()?.try_deserialize()
+    }
+}
+
+impl Default for ConfigBuilder {
+    fn default() -> Self {
+        Self::new()
     }
 }

@@ -1,7 +1,7 @@
 use linea_rs::*;
 
-const ENV_PREFIX: &'static str = "LINEARS";
-const CONFIG_BASENAME: &'static str = "config";
+const ENV_PREFIX: &str = "LINEARS";
+const CONFIG_BASENAME: &str = "config";
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
