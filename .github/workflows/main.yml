@@ -11,12 +11,14 @@ env:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v4
     - name: Build
       run: cargo build --verbose
+    - name: Run lint
+      run: cargo clippy --deny warnings
+    - name: Run format
+      run: cargo fmt
     - name: Run tests
       run: cargo test --verbose
